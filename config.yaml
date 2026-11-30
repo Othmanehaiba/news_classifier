@@ -1,0 +1,49 @@
+dataset:
+  name: SetFit/ag_news
+  text_column: text
+  label_column: label
+  labels:
+    - World
+    - Sports
+    - Business
+    - Sci/Tech
+
+preprocessing:
+  max_vocab_size: 50000
+  max_sequence_length: 160
+  min_token_frequency: 2
+  lowercase: true
+
+model:
+  embedding_dim: 100
+  hidden_dim: 128
+  dropout: 0.3
+  use_pretrained_embeddings: false
+
+word2vec:
+  vector_size: 100
+  window: 5
+  min_count: 2
+  workers: 4
+  sg: 1
+  epochs: 10
+
+training:
+  seed: 42
+  validation_fraction: 0.1
+  batch_size: 128
+  epochs: 10
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  patience: 3
+
+paths:
+  data_dir: data
+  raw_dir: data/raw
+  processed_dir: data/processed
+  word2vec_dir: artifacts/word2vec
+  models_dir: artifacts/models
+  metrics_dir: artifacts/metrics
+  checkpoint: artifacts/models/ag_news_classifier.pt
+  word2vec_model: artifacts/word2vec/ag_news_word2vec.model
+  metrics_file: artifacts/metrics/evaluation.json
