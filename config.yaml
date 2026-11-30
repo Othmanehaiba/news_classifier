@@ -1,7 +1,9 @@
 dataset:
-  name: SetFit/ag_news
+  train: train
+  test: test
   text_column: text
   label_column: label
+  text_label_column: label_text
   labels:
     - World
     - Sports
